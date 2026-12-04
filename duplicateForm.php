@@ -29,13 +29,14 @@ $alert_id =  empty($module->getProjectSetting('alert-id'))?array():$module->getP
 
 //If first time new alert naming, update all.
 if(empty($alert_id)){
-    foreach ($form_name as $index=>$value){
-        $alert_id[$index] = $index;
+    foreach ($form_name as $key=>$value){
+        $alert_id[$key] = $key;
     }
     $module->setProjectSetting('alert-id', $alert_id);
 }
-$alert_id =  empty($module->getProjectSetting('alert-id'))?array():$module->getProjectSetting('alert-id');
-$new_alert_id = max($alert_id) + 1;
+$alert_id = empty($module->getProjectSetting('alert-id'))?array():$module->getProjectSetting('alert-id');
+$new_alert_id = !empty($alert_id) ? max($alert_id) + 1 : 1;
+
 
 #Add new data with old
 array_push($form_name,$form_name[$index]);
@@ -55,7 +56,7 @@ array_push($cron_send_email_on_field,$cron_send_email_on_field[$index]);
 array_push($cron_repeat_for,$cron_repeat_for[$index]);
 array_push($cron_queue_expiration_date,$cron_queue_expiration_date[$index]);
 array_push($cron_queue_expiration_date_field,$cron_queue_expiration_date_field[$index]);
-array_push($alert_id,$new_alert_id);
+$alert_id[array_key_last($form_name)] = $new_alert_id;
 
 //Form Attachments
 $new_index = array_key_last($form_name);
