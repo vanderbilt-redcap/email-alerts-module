@@ -44,10 +44,11 @@ if(!empty($form) && !empty($project_id)){
         $event_selector .= '<select class="external-modules-input-element" id="'.$selector_id.'" name="'.$selector_name.'" onchange="'.$onchange.'"><option value=""></option>';
         foreach ($events_array as $id){
             $event_unique_name = \REDCap::getEventNames("true","",$id);
+            $event_name_ext = htmlspecialchars($Project->eventInfo[$id]['name_ext'], ENT_QUOTES);
             if($selected_event == $id){
-                $event_selector .= '<option value="'.$id.'" selected event_name="'.$event_unique_name.'">'.$Project->eventInfo[$id]['name_ext'].'</option>';
+                $event_selector .= '<option value="'.$id.'" selected event_name="'.htmlspecialchars($event_unique_name, ENT_QUOTES).'">'.$event_name_ext.'</option>';
             }else{
-                $event_selector .= '<option value="'.$id.'" event_name="'.$event_unique_name.'">'.$Project->eventInfo[$id]['name_ext'].'</option>';
+                $event_selector .= '<option value="'.$id.'" event_name="'.htmlspecialchars($event_unique_name, ENT_QUOTES).'">'.$event_name_ext.'</option>';
             }
         }
         $event_selector .= '</select>';

@@ -4,7 +4,7 @@ namespace Vanderbilt\EmailTriggerExternalModule;
 use ExternalModules\AbstractExternalModule;
 use ExternalModules\ExternalModules;
 
-$project_id = $_GET['pid'];
+$project_id = (int) $_GET['pid'];
 $index =  $_REQUEST['index_modal_queue'];
 $alertid =  $_REQUEST['alertid'];
 

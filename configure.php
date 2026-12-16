@@ -1294,8 +1294,9 @@ foreach ($language_errors as $err){
 
                                     $record_sent_list = array();
                                     while($row = $results->fetch_assoc()){
-                                        if(!in_array($row['value'], $record_sent_list, true)){
-                                            array_push($record_sent_list, $row['value']);
+                                        $value = htmlspecialchars($row['value'], ENT_QUOTES);
+                                        if(!in_array($value, $record_sent_list, true)){
+                                            array_push($record_sent_list, $value);
                                         }
                                     }
 
@@ -1345,10 +1346,10 @@ foreach ($language_errors as $err){
                 $redcapLogic = '<br>REDCap Logic: <strong>None</strong>';
                 $never = false;
                 foreach ($config['email-dashboard-settings'] as $configKey => $configRow) {
-                    $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
                     if ($configRow['key'] == 'cron-send-email-on' || $configRow['key'] == 'cron-send-email-on-field' || $configRow['key'] == 'cron-repeat-until-field' || $configRow['key'] == 'cron-repeat-for' || $configRow['key'] == 'cron-queue-expiration-date' || $configRow['key'] == 'cron-queue-expiration-date-field') {
                         //SHCEDULE EMAIL INFO
                         if($projectData['settings']['email-repetitive']['value'][$index] != '1') {
+                            $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
                             if ($configRow['key'] == 'cron-send-email-on') {
                                 if ($configRow['value'][$index] == "now" || $configRow['value'][$index] == "") {
                                     $scheduled_email = "Send <strong>now</strong>";
@@ -1388,6 +1389,13 @@ foreach ($language_errors as $err){
                         }
                     }else{
                         //NORMAL EMAIL
+
+                        //Rich editor cannot show HTML tags
+                        if($configRow['key'] == 'email-text'){
+                            $configRow['value'][$index] = filter_tags($configRow['value'][$index]);
+                        }else{
+                            $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
+                        }
                         if ($configRow['type'] == 'file') {
                             if(!empty($configRow['value'][$index])) {
                                 $fileAttachments++;
@@ -1502,7 +1510,7 @@ foreach ($language_errors as $err){
                                         <option value=""></option>
                                         <?php
                                         foreach ($simple_config['email-dashboard-settings'][1]['choices'] as $choice){
-                                            echo '<option value="'.$choice['value'].'">'.$choice['name'].'</option>';
+                                            echo '<option value="'.htmlspecialchars($choice['value'], ENT_QUOTES).'">'.htmlspecialchars($choice['name'], ENT_QUOTES).'</option>';
                                         }
                                         ?>
                                     </select>
