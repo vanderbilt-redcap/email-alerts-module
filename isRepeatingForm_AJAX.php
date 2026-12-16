@@ -6,7 +6,7 @@ use ExternalModules\ExternalModules;
 require_once 'EmailTriggerExternalModule.php';
 
 $form = $_REQUEST['form'];
-$project_id = $_REQUEST['project_id'];
+$project_id = (int) $_REQUEST['project_id'];
 $event_id = $_REQUEST['event_id'];
 
 $repeating = 0;
