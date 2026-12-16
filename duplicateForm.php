@@ -8,6 +8,7 @@ $pid = $_GET['pid'];
 $index =  $_REQUEST['index_duplicate'];
 
 #get data from the DB
+$alert_id =  empty($module->getProjectSetting('alert-id'))?array():$module->getProjectSetting('alert-id');
 $form_name = empty($module->getProjectSetting('form-name'))?array():$module->getProjectSetting('form-name');
 $form_name_event =  empty($module->getProjectSetting('form-name-event'))?array():$module->getProjectSetting('form-name-event');
 $email_from = empty($module->getProjectSetting('email-from'))?array():$module->getProjectSetting('email-from');
@@ -25,7 +26,7 @@ $cron_send_email_on_field =  empty($module->getProjectSetting('cron-send-email-o
 $cron_repeat_for =  empty($module->getProjectSetting('cron-repeat-for'))?array():$module->getProjectSetting('cron-repeat-for');
 $cron_queue_expiration_date =  empty($module->getProjectSetting('cron-queue-expiration-date'))?array():$module->getProjectSetting('cron-queue-expiration-date');
 $cron_queue_expiration_date_field =  empty($module->getProjectSetting('cron-queue-expiration-date-field'))?array():$module->getProjectSetting('cron-queue-expiration-date-field');
-$alert_id =  empty($module->getProjectSetting('alert-id'))?array():$module->getProjectSetting('alert-id');
+$alert_name =  empty($module->getProjectSetting('alert-name'))?array():$module->getProjectSetting('alert-name');
 
 //If first time new alert naming, update all.
 if(empty($alert_id)){
@@ -39,6 +40,7 @@ $new_alert_id = !empty($alert_id) ? max($alert_id) + 1 : 1;
 
 
 #Add new data with old
+array_push($alert_name, "COPY " . $alert_name[$index]);
 array_push($form_name,$form_name[$index]);
 array_push($form_name_event,$form_name_event[$index]);
 array_push($email_from,$email_from[$index]);
@@ -76,6 +78,7 @@ for($i=1; $i<6; $i++){
 }
 
 #Save data
+$module->setProjectSetting('alert-name', $alert_name);
 $module->setProjectSetting('form-name', $form_name);
 $module->setProjectSetting('form-name-event', $form_name_event);
 $module->setProjectSetting('email-from', $email_from);
