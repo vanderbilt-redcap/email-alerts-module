@@ -2722,8 +2722,8 @@ class EmailTriggerExternalModule extends AbstractExternalModule
             while($row = $result->fetch_assoc()) {
                 $projectName = utf8_encode($row["app_title"]);
 
-                // Required to display things like single quotes correctly
-                $projectName = htmlspecialchars_decode($projectName, ENT_QUOTES);
+                // Escape for safe HTML/JS output
+                $projectName = htmlspecialchars($projectName, ENT_QUOTES);
 
                 $matchingProjects[] = [
                     "value" => htmlentities($row["project_id"],ENT_QUOTES),
