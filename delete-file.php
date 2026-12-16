@@ -18,7 +18,7 @@ if (($edoc) && (is_numeric($edoc))) {
     $email_attachment =  empty($module->getProjectSetting($key))?array():$module->getProjectSetting($key);
     $email_attachment[$index] = "";
     $module->setProjectSetting($key, $email_attachment);
-    $type = "Delete $edoc";
+    $type = "Delete " . (int)$edoc;
 }
 
 

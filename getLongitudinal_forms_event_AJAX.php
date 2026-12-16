@@ -17,7 +17,7 @@ if(!empty($form) && !empty($project_id)){
     foreach ($Project->eventsForms as $id => $event){
         foreach ($event as $eform){
             if($eform == $form){
-                array_push($events_array,$id);
+                array_push($events_array,(int)$id);
             }
         }
     }

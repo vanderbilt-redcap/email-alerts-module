@@ -1345,6 +1345,7 @@ foreach ($language_errors as $err){
                 $redcapLogic = '<br>REDCap Logic: <strong>None</strong>';
                 $never = false;
                 foreach ($config['email-dashboard-settings'] as $configKey => $configRow) {
+                    $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
                     if ($configRow['key'] == 'cron-send-email-on' || $configRow['key'] == 'cron-send-email-on-field' || $configRow['key'] == 'cron-repeat-until-field' || $configRow['key'] == 'cron-repeat-for' || $configRow['key'] == 'cron-queue-expiration-date' || $configRow['key'] == 'cron-queue-expiration-date-field') {
                         //SHCEDULE EMAIL INFO
                         if($projectData['settings']['email-repetitive']['value'][$index] != '1') {
@@ -1406,7 +1407,7 @@ foreach ($language_errors as $err){
                                 $event_selected = "";
                                 if(\REDCap::isLongitudinal()){
                                     $Project = new \Project($pid);
-                                    $event_selected = "<div><strong>Event:</strong> ".$Project->eventInfo[$projectData['settings']['form-name-event']['value'][$index]]['name_ext']."</div>";
+                                    $event_selected = "<div><strong>Event:</strong> " . htmlspecialchars($Project->eventInfo[$projectData['settings']['form-name-event']['value'][$index]]['name_ext'], ENT_QUOTES) . "</div>";
                                 }
 
                                 if($projectData['settings']['email-deleted']['value'][$index] == '1'){
@@ -1553,7 +1554,7 @@ foreach ($language_errors as $err){
                                         <option value=""></option>
                                         <?php
                                         foreach ($simple_config['email-dashboard-settings'][1]['choices'] as $choice){
-                                            echo '<option value="'.$choice['value'].'">'.$choice['name'].'</option>';
+                                            echo '<option value="'.htmlspecialchars($choice['value'], ENT_QUOTES).'">'.htmlspecialchars($choice['name'], ENT_QUOTES).'</option>';
                                         }
                                         ?>
                                     </select>
