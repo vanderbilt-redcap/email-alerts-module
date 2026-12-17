@@ -38,6 +38,13 @@ if(empty($alert_id)){
 $alert_id = empty($module->getProjectSetting('alert-id'))?array():$module->getProjectSetting('alert-id');
 $new_alert_id = !empty($alert_id) ? max($alert_id) + 1 : 1;
 
+// Backfill any missing alert-name entries (e.g. alerts created before this feature existed)
+foreach ($form_name as $key => $name) {
+    if (!isset($alert_name[$key]) || $alert_name[$key] === "") {
+        $alert_name[$key] = $name;
+    }
+}
+
 
 #Add new data with old
 array_push($alert_name, "COPY " . $alert_name[$index]);
