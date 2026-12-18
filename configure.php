@@ -1346,10 +1346,11 @@ foreach ($language_errors as $err){
                 $redcapLogic = '<br>REDCap Logic: <strong>None</strong>';
                 $never = false;
                 foreach ($config['email-dashboard-settings'] as $configKey => $configRow) {
+                    //Data comes directly from REDCap processed. We need to display it as is.
+                    $configRow['value'][$index] = filter_tags($configRow['value'][$index]);
                     if ($configRow['key'] == 'cron-send-email-on' || $configRow['key'] == 'cron-send-email-on-field' || $configRow['key'] == 'cron-repeat-until-field' || $configRow['key'] == 'cron-repeat-for' || $configRow['key'] == 'cron-queue-expiration-date' || $configRow['key'] == 'cron-queue-expiration-date-field') {
                         //SHCEDULE EMAIL INFO
                         if($projectData['settings']['email-repetitive']['value'][$index] != '1') {
-                            $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
                             if ($configRow['key'] == 'cron-send-email-on') {
                                 if ($configRow['value'][$index] == "now" || $configRow['value'][$index] == "") {
                                     $scheduled_email = "Send <strong>now</strong>";
@@ -1389,13 +1390,6 @@ foreach ($language_errors as $err){
                         }
                     }else{
                         //NORMAL EMAIL
-
-                        //Rich editor cannot show HTML tags
-                        if($configRow['key'] == 'email-text'){
-                            $configRow['value'][$index] = filter_tags($configRow['value'][$index]);
-                        }else{
-                            $configRow['value'][$index] = htmlspecialchars($configRow['value'][$index], ENT_QUOTES);
-                        }
                         if ($configRow['type'] == 'file') {
                             if(!empty($configRow['value'][$index])) {
                                 $fileAttachments++;
